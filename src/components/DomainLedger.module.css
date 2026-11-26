@@ -1,0 +1,312 @@
+.section {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.header {
+  max-width: 64ch;
+  margin-bottom: 2.25rem;
+}
+
+.heading {
+  font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+  font-weight: 700;
+  margin-top: 0.55rem;
+  margin-bottom: 0.55rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.ledger {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding-block: clamp(1.5rem, 3.2vw, 2.25rem);
+  padding-inline: 0;
+  border-bottom: 1px solid var(--border-hairline);
+  scroll-margin-top: 76px;
+  transition: background-color var(--dur-base) var(--ease-standard);
+}
+
+@media (min-width: 960px) {
+  .row {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+}
+
+.rowActive {
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  background: linear-gradient(
+    to right,
+    rgba(229, 169, 60, 0.05),
+    transparent 55%
+  );
+}
+
+.indexCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.indexHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.foundationLabel {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.contextTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.contextTag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  padding: 0.18rem 0.5rem;
+  border-radius: 2px;
+}
+
+.mapBackBtn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.mapBackBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bodyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.domainTitle {
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.summary {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  max-width: 68ch;
+  margin-top: 0.4rem;
+}
+
+.specGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 720px) {
+  .specGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 2rem;
+  }
+}
+
+.specLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.archNote {
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-left: 2px solid var(--accent);
+  padding: 0.45rem 0.7rem;
+  margin-bottom: 0.75rem;
+}
+
+.toolsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.toolChip {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: 0.28rem 0.6rem;
+  border-radius: 3px;
+}
+
+.bridgeLinks {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bridgeLinksLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.bridgeInlineBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.35rem 0.7rem;
+  background: transparent;
+  border: 1px solid var(--accent-border);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.bridgeInlineBtn:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+.problemsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.problemItem {
+  position: relative;
+  padding-left: 0.95rem;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.problemItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+/* Camada complementar de Frontend (menor destaque, conforme especificado) */
+.complementary {
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px dashed var(--border-hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+@media (min-width: 820px) {
+  .complementary {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+.complementaryCopy {
+  max-width: 56ch;
+}
+
+.complementaryKicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.complementaryTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.complementaryDesc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.complementaryTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.complementaryChip {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  padding: 0.28rem 0.6rem;
+  border-radius: 3px;
+}

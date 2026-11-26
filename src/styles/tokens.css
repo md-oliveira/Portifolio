@@ -1,0 +1,56 @@
+/*
+ * JUSTIFICATIVA DA PALETA E IDENTIDADE VISUAL
+ * ---------------------------------------------------------------------------
+ * Tema escuro técnico baseado em superfícies de grafite neutro-frio (#0B0E11,
+ * #12171D, #181F27) e linhas estruturais de 1px (#242D38) que evocam diagramas
+ * de arquitetura de sistemas e instrumentação industrial — fugindo de gradientes
+ * roxo/azul genéricos e cards com glassmorphism excessivo.
+ *
+ * Única cor de destaque: Âmbar de Terminal (#E5A93C, brilho ativo #F2BC57).
+ * Escolhida por remeter a monitores fósforo âmbar e sinais ativos em placas/
+ * esquemáticos técnicos, entregando contraste > 9.4:1 sobre #0B0E11 (WCAG AAA)
+ * tanto para texto de destaque quanto para trilhas de dados ativas no mapa.
+ */
+
+:root {
+  /* Superfícies */
+  --bg-canvas: #0b0e11;
+  --bg-surface: #12171d;
+  --bg-elevated: #171e26;
+  --bg-subtle: #0e1318;
+
+  /* Bordas e linhas estruturais */
+  --border-hairline: #232c37;
+  --border-strong: #32404f;
+
+  /* Texto (todos validados >= 4.5:1 AA em suas respectivas superfícies) */
+  --text-primary: #e6ecf2;
+  --text-secondary: #9aa7b5;
+  --text-muted: #8494a5;
+
+  /* Única cor de destaque: Âmbar de terminal */
+  --accent: #e5a93c;
+  --accent-bright: #f2bc57;
+  --accent-ink: #0b0e11;
+  --accent-dim: rgba(229, 169, 60, 0.14);
+  --accent-border: rgba(229, 169, 60, 0.45);
+  --accent-glow: rgba(229, 169, 60, 0.08);
+
+  /* Tipografia */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Movimento natural (sem bounce exagerado) */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 460ms;
+
+  /* Espaçamento e largura */
+  --container-max: 1200px;
+  --gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+}

@@ -1,0 +1,340 @@
+.hero {
+  position: relative;
+  padding-block: clamp(2rem, 5vw, 3.75rem) clamp(3rem, 6vw, 4.75rem);
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+}
+
+/* Guias verticais discretas (prancha arquitetônica, sem grid quadriculado genérico) */
+.guides {
+  position: absolute;
+  inset: 0;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.guideLine {
+  width: 1px;
+  height: 100%;
+  background: rgba(35, 44, 55, 0.45);
+}
+
+/* Traçado vetorial técnico com parallax suave no ponteiro (apenas transform) */
+.blueprintArt {
+  position: absolute;
+  top: 0.75rem;
+  right: max(0px, calc((100vw - var(--container-max)) / 2));
+  width: clamp(260px, 42vw, 520px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+  transition: transform 420ms var(--ease-out-expo);
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .blueprintArt {
+    opacity: 0.35;
+    top: 2.25rem;
+    right: -3rem;
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* Barra superior técnica com marcas de registro */
+.specRail {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.25rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.specLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.roleLabel {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.specRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.coords {
+  display: none;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.specDivider {
+  display: none;
+  color: var(--border-strong);
+}
+
+@media (min-width: 900px) {
+  .coords,
+  .specDivider {
+    display: inline;
+  }
+}
+
+/* Palco tipográfico monumental */
+.titleStage {
+  padding-block: clamp(2.5rem, 7vw, 5.25rem) clamp(2.25rem, 5.5vw, 4rem);
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.15rem, 1vw, 0.45rem);
+  font-size: clamp(2.25rem, 7.6vw, 5.9rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  color: var(--text-primary);
+}
+
+.nameLinePrimary {
+  display: block;
+}
+
+.nameLineSecondary {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2.4vw, 1.85rem);
+  color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+  .nameLineSecondary {
+    padding-left: clamp(1.5rem, 6vw, 5.5rem);
+  }
+}
+
+.accentBeam {
+  display: inline-block;
+  width: clamp(1.75rem, 5.5vw, 4.75rem);
+  height: clamp(3px, 0.45vw, 5px);
+  background: var(--accent);
+  flex-shrink: 0;
+  transform: translateY(0.06em);
+}
+
+/* Prancha inferior em grade estrutural de 1px (sem cards soltos ou pílulas genéricas) */
+.titleBlock {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+}
+
+@media (min-width: 768px) {
+  .titleBlock {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .titleBlock {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(240px, 0.72fr);
+  }
+}
+
+.statementCell,
+.metaCell,
+.ctaCell {
+  padding: clamp(1.15rem, 2.4vw, 1.65rem);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.statementCell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+@media (min-width: 768px) and (max-width: 1079px) {
+  .statementCell {
+    grid-column: 1 / -1;
+  }
+
+  .metaCell {
+    border-bottom: 0;
+    border-right: 1px solid var(--border-hairline);
+  }
+
+  .ctaCell {
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 1080px) {
+  .statementCell,
+  .metaCell,
+  .ctaCell {
+    border-bottom: 0;
+  }
+
+  .statementCell,
+  .metaCell {
+    border-right: 1px solid var(--border-hairline);
+  }
+}
+
+.cellTag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.headline {
+  font-size: clamp(1rem, 1.55vw, 1.16rem);
+  line-height: 1.55;
+  color: var(--text-primary);
+  max-width: 52ch;
+}
+
+.metaCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.metaStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  border-bottom: 1px solid rgba(35, 44, 55, 0.7);
+}
+
+.metaRow:last-child {
+  border-bottom: 0;
+}
+
+.metaKey {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.metaVal {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.metaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  text-align: right;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.metaLink:hover {
+  color: var(--accent);
+}
+
+/* Célula mecânica de ação principal */
+.ctaCell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  min-height: 132px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+  border-bottom: 0;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.ctaCell:hover {
+  background: var(--accent-bright);
+}
+
+.ctaIndex {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  opacity: 0.82;
+}
+
+.ctaTitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.ctaArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(11, 14, 17, 0.35);
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.ctaCell:hover .ctaArrow {
+  transform: translate3d(0, 4px, 0);
+}
