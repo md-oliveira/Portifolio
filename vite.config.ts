@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', 'VITE_');
 
   return {
-    base: normalizeBase(env.VITE_BASE),
+    base: normalizeBase(env.VITE_BASE ?? (mode === 'production' ? '/Portifolio/' : '/')),
     plugins: [react()],
     build: {
       target: 'es2020',
